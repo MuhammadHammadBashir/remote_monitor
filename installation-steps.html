@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation Steps - Remote Monitor</title>
+    <meta name="description" content="Complete installation guide for Remote Monitor device - Hardware setup, account creation, and remote access instructions">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .installation-page {
+            min-height: 100vh;
+            background: var(--background);
+        }
+        
+        .installation-content {
+            padding-top: 6rem;
+            padding-bottom: 4rem;
+        }
+        
+        .installation-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 2rem;
+            color: var(--muted-foreground);
+            text-decoration: none;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .back-button:hover {
+            background: var(--secondary);
+            color: var(--foreground);
+        }
+        
+        .back-button svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .installation-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .page-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(30, 90, 142, 0.1);
+            color: var(--primary);
+            border-radius: 9999px;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .installation-title {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--foreground);
+            margin-bottom: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .installation-title {
+                font-size: 3rem;
+            }
+        }
+        
+        .installation-subtitle {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+        }
+        
+        .installation-section {
+            background: var(--card);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 2rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .installation-section {
+                padding: 2.5rem;
+            }
+        }
+        
+        .section-icon-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--primary-foreground);
+        }
+        
+        .section-title-h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--foreground);
+        }
+        
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        @media (min-width: 768px) {
+            .hardware-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .hardware-item {
+            display: flex;
+            align-items: start;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--muted);
+            border-radius: 0.5rem;
+        }
+        
+        .hardware-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--primary);
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+        
+        .hardware-item p {
+            color: var(--foreground);
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        .steps-list {
+            counter-reset: step-counter;
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .step-item {
+            position: relative;
+            padding-left: 3.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .step-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .step-item::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: var(--primary-foreground);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+        
+        .step-item p {
+            color: var(--foreground);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .step-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        .login-details {
+            background: var(--muted);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .login-details ul {
+            list-style: none;
+            margin: 0.5rem 0 0 0;
+            padding: 0;
+        }
+        
+        .login-details li {
+            padding: 0.5rem 0;
+            color: var(--foreground);
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+        
+        .login-details li::before {
+            content: "→";
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .highlight-note {
+            background: rgba(30, 90, 142, 0.1);
+            border-left: 4px solid var(--primary);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .highlight-note p {
+            color: var(--foreground);
+            margin: 0;
+            font-weight: 500;
+        }
+        
+        .time-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--trust);
+            color: var(--trust-foreground);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .time-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .cta-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            color: var(--primary-foreground);
+        }
+        
+        .cta-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-foreground);
+        }
+        
+        .cta-box p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="installation-page">
+        <!-- Header -->
+        <header id="header" class="header">
+            <div class="container">
+                <div class="header-content">
+                    <a href="/" class="logo">
+                        <img src="images/logo_3.png" alt="Remote Monitor">
+                    </a>
+                    
+                    <nav class="nav desktop-nav">
+                        <a href="index.html#features">Features</a>
+                        <a href="index.html#how-it-works">Demo</a>
+                        <a href="index.html#use-cases">Benefits</a>
+                        <a href="index.html#compare">Compare</a>
+                        <a href="index.html#privacy">Disclaimer</a>
+                        <!-- <a href="disclaimer.html">Legal</a> -->
+                    </nav>
+                    
+                    <div class="header-actions">
+                        <a href="installation-steps.html" class="btn btn-outline">Installation</a>
+                        <a href="https://patient.ddxrx.com" target="_blank" rel="noopener noreferrer" class="btn btn-cta">Signup/Login</a>
+                    </div>
+                    
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                        <span class="menu-icon"></span>
+                    </button>
+                </div>
+                
+                <div class="mobile-nav" id="mobileNav">
+                    <nav>
+                        <a href="index.html#features">Features</a>
+                        <a href="index.html#how-it-works">Demo</a>
+                        <a href="index.html#use-cases">Benefits</a>
+                        <a href="index.html#compare">Compare</a>
+                        <a href="index.html#privacy">Disclaimer</a>
+                        <!-- <a href="disclaimer.html">Legal</a> -->
+                        <a href="installation-steps.html" class="btn btn-outline">Installation</a>
+                        <a href="https://patient.ddxrx.com" target="_blank" rel="noopener noreferrer" class="btn btn-cta">Signup/Login</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="installation-content">
+            <div class="installation-container">
+                <!-- Back Button -->
+                <a href="index.html" class="back-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    Back to Home
+                </a>
+
+                <!-- Header -->
+                <div class="installation-header">
+                    <div class="page-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        <span>Setup Guide</span>
+                    </div>
+                    <h1 class="installation-title">
+                        RemoteMonitor.AI - Device & Installation
+                    </h1>
+                    <p class="installation-subtitle">
+                        Complete guide to set up your remote monitoring device in minutes
+                    </p>
+                </div>
+
+                <!-- Hardware Section -->
+                <section class="installation-section">
+                    <div class="section-icon-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                <line x1="12" y1="17" x2="12" y2="21"/>
+                            </svg>
+                        </div>
+                        <h2 class="section-title-h2">Hardware</h2>
+                    </div>
+                    
+                    <div class="hardware-grid">
+                        <div class="hardware-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <p>Wall-mounted tablet-based robotic monitoring device</p>
+                        </div>
+                        
+                        <div class="hardware-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <p>Always connected to power</p>
+                        </div>
+                        
+                        <div class="hardware-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <p>Always powered on</p>
+                        </div>
+                        
+                        <div class="hardware-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                            <p>Built-in camera, microphone, and speaker</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Installation Process Section -->
+                <section class="installation-section">
+                    <div class="section-icon-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10 9 9 9 8 9"/>
+                            </svg>
+                        </div>
+                        <h2 class="section-title-h2">Installation Process</h2>
+                    </div>
+                    
+                    <ul class="steps-list">
+                        <li class="step-item">
+                            <p>The device is shipped preloaded with remote monitoring software</p>
+                        </li>
+                        <li class="step-item">
+                            <p>A transparent tablet holder is mounted on the wall using double-sided adhesive</p>
+                        </li>
+                        <li class="step-item">
+                            <p>The device must be placed near an electrical outlet</p>
+                        </li>
+                        <li class="step-item">
+                            <p>No drilling or professional installation required</p>
+                        </li>
+                    </ul>
+                    
+                    <div class="highlight-note">
+                        <p>
+                            <span class="time-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12 6 12 12 16 14"/>
+                                </svg>
+                                Installation time: Less than 10 minutes
+                            </span>
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Account Setup Section -->
+                <section class="installation-section">
+                    <div class="section-icon-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <h2 class="section-title-h2">Account Setup & Activation</h2>
+                    </div>
+                    
+                    <ol class="steps-list">
+                        <li class="step-item">
+                            <p><strong>Visit the Portal</strong> Go to <a href="https://patient.ddxrx.com" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none; font-weight: 600;">https://patient.ddxrx.com</a></p>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Create Account</strong> Create an account and save your username and password</p>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Power On Device</strong> Power on the device</p>
+                            <div class="login-details">
+                                <p style="margin: 0; color: var(--foreground); font-weight: 600;">Device Windows password is <span style="background: var(--warning); color: white; padding: 0.125rem 0.5rem; border-radius: 0.25rem;">0911</span></p>
+                                <p style="margin: 0.5rem 0 0 0; font-size: 0.875rem; color: var(--muted-foreground);">You can switch this password if you like</p>
+                            </div>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Auto-Launch</strong> Once inside the Windows system, the ClinicalAssist App will auto-launch</p>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Log Out Default Account</strong> Log out of the default account on the device (top left), and it will open a login pop-up in the bottom right corner</p>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Login to Your Account</strong> Log in using:</p>
+                            <div class="login-details">
+                                <ul>
+                                    <li>Choose from the dropdown list: <strong>patient.ddxrx.com</strong></li>
+                                    <li>Assigned room number (supports multiple devices per facility)</li>
+                                    <li>Use your username and password</li>
+                                </ul>
+                            </div>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Wait for Setup</strong> Allow a couple of minutes, and you are all set</p>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Mount Permanently</strong> Mount the device permanently once login is successful</p>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- Remote Access Section -->
+                <section class="installation-section">
+                    <div class="section-icon-header">
+                        <div class="section-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 7l-7 5 7 5V7z"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                        </div>
+                        <h2 class="section-title-h2">Remote Access Instructions</h2>
+                    </div>
+                    
+                    <ol class="steps-list">
+                        <li class="step-item">
+                            <p><strong>Visit Portal</strong> Visit <a href="https://patient.ddxrx.com" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none; font-weight: 600;">patient.ddxrx.com</a></p>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Login</strong> Log in with your credentials</p>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Click Video Button</strong> Click the <strong>Video</strong> button at the centre of the bottom ribbon</p>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Select Remote Monitoring</strong> Select <strong>Remote Monitoring</strong> from the top right side</p>
+                        </li>
+                        
+                        <li class="step-item">
+                            <p><strong>Connect Instantly</strong> Instantly connect to your home or location</p>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- CTA Section -->
+                <section class="cta-box">
+                    <h3>Ready to Get Started?</h3>
+                    <p>Create your account now and experience true remote presence</p>
+                    <a href="https://patient.ddxrx.com" target="_blank" rel="noopener noreferrer" class="btn btn-hero" style="display: inline-flex;">
+                        Signup/Login
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <img src="images/logo-bg.png" alt="Remote Monitor" class="footer-logo">
+                        <p>
+                            Remote Monitor bridges the gap between video calling and security systems, 
+                            delivering a true virtual presence solution for homes, families, caregivers, 
+                            and facilities.
+                        </p>
+                        <div class="footer-contact">
+                            <div class="contact-item">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                <a href="mailto:remote.monitor@ddxrx.net">remote.monitor@ddxrx.net</a>
+                            </div>
+                            <div class="contact-item">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <span>1120 Beach Blvd, Biloxi, MS 39530</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html#features">Features</a></li>
+                            <li><a href="index.html#how-it-works">Demo</a></li>
+                            <li><a href="index.html#use-cases">Benefits</a></li>
+                            <li><a href="index.html#compare">Compare</a></li>
+                            <li><a href="https://patient.ddxrx.com" target="_blank" rel="noopener noreferrer">Get Started</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <h3>Legal</h3>
+                        <ul>
+                            <li><a href="disclaimer.html">Disclaimer & Terms</a></li>
+                            <li><a href="disclaimer.html#privacy">Privacy Policy</a></li>
+                            <li><a href="disclaimer.html#consent">User Consent</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <div class="footer-ip-notice">
+                        <h4>Intellectual Property Notice</h4>
+                        <p>The Remote Monitor platform is powered by proprietary ClinicalAssist™ cognitive AI technology. This technology is protected by multiple pending international patent applications, including PCT/US22/53905 and PCT/US25/27660, covering remote care decision systems.</p>
+                        <p style="margin-top: 0.5rem;"><strong>All rights reserved.</strong></p>
+                    </div>
+                    <p>&copy; <span id="currentYear"></span> Remote Monitor. Powered by Doctor AI LLC. All rights reserved.</p>
+                    <p>www.RemoteMonitor.ai</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
